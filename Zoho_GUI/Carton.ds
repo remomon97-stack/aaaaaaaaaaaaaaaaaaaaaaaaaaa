@@ -1,0 +1,1069 @@
+/*
+ * Author       : alpha1.abdullah771
+ * Generated on : 07-May-2026
+ * Version      : 2.0
+ *
+ * Contract source of truth: Unified/mappings/tables.py
+ * Field / form / report link names MUST stay PascalCase exactly as below;
+ * any rename must be mirrored in Unified/mappings/tables.py first.
+ */
+application "Oracle to Zoho Creator Integration"
+{
+    date format = "dd-MMM-yyyy"
+    time zone  = "America/Los_Angeles"
+    time format = "24-hr"
+
+    forms
+    {
+        /* ===========================================================
+         * 1) Branches_Codes  <-  GRBR
+         * =========================================================== */
+        form Branches_Codes
+        {
+            displayname = "Branches Codes"
+            success message = "Branch saved."
+            Section
+            (
+                type = section
+                row = 1
+                column = 0
+                width = medium
+            )
+            GRBRCP
+            (
+                type = number
+                displayname = "Company Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            GRBRYR
+            (
+                type = number
+                displayname = "Year"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Branch_Code
+            (
+                type = number
+                displayname = "Branch Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Branch_Arabic_Name
+            (
+                type = text
+                displayname = "Branch Arabic Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            Branch_English_Name
+            (
+                type = text
+                displayname = "Branch English Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            actions
+            {
+                on add
+                {
+                    submit ( type = submit  displayname = "Submit" )
+                    reset  ( type = reset   displayname = "Reset"  )
+                }
+                on edit
+                {
+                    update ( type = submit  displayname = "Update" )
+                    cancel ( type = cancel  displayname = "Cancel" )
+                }
+            }
+            blueprint components
+            {
+                stages = {"Branch Record Created","Branch Record Active","Branch Record Inactive"}
+            }
+        }
+
+        /* ===========================================================
+         * 2) Currencies_Codes  <-  GRCR
+         * NOTE the backend literally has Arabic_Integr_Description and
+         * English_Integr_Description (no "e") — preserved verbatim.
+         * =========================================================== */
+        form Currencies_Codes
+        {
+            displayname = "Currencies Codes"
+            success message = "Currency saved."
+            Section
+            (
+                type = section
+                row = 1
+                column = 0
+                width = medium
+            )
+            GRCRCP
+            (
+                type = number
+                displayname = "Company Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            GRCRYR
+            (
+                type = number
+                displayname = "Year"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Currency_Code
+            (
+                type = number
+                displayname = "Currency Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Currency_Arabic_Name
+            (
+                type = text
+                displayname = "Currency Arabic Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            Currency_English_Name
+            (
+                type = text
+                displayname = "Currency English Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            Arabic_Integr_Description
+            (
+                type = text
+                displayname = "Arabic Integer Description"
+                row = 1
+                column = 1
+                width = medium
+            )
+            Arabic_Fraction_Description
+            (
+                type = text
+                displayname = "Arabic Fraction Description"
+                row = 1
+                column = 1
+                width = medium
+            )
+            English_Integr_Description
+            (
+                type = text
+                displayname = "English Integer Description"
+                row = 1
+                column = 1
+                width = medium
+            )
+            English_Fraction_Description
+            (
+                type = text
+                displayname = "English Fraction Description"
+                row = 1
+                column = 1
+                width = medium
+            )
+            Currency_Rate
+            (
+                type = decimal
+                displayname = "Currency Rate"
+                maxchar = 16
+                row = 1
+                column = 1
+                width = medium
+            )
+            actions
+            {
+                on add
+                {
+                    submit ( type = submit  displayname = "Submit" )
+                    reset  ( type = reset   displayname = "Reset"  )
+                }
+                on edit
+                {
+                    update ( type = submit  displayname = "Update" )
+                    cancel ( type = cancel  displayname = "Cancel" )
+                }
+            }
+        }
+
+        /* ===========================================================
+         * 3) Directions_Codes  <-  CL18S   (Branch lookup)
+         * =========================================================== */
+        form Directions_Codes
+        {
+            displayname = "Directions Codes"
+            success message = "Direction saved."
+            Section
+            (
+                type = section
+                row = 1
+                column = 0
+                width = medium
+            )
+            CL18SCP
+            (
+                type = number
+                displayname = "Company Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            CL18SYR
+            (
+                type = number
+                displayname = "Year"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Dir_Branch_Code
+            (
+                type = number
+                displayname = "Branch Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Dir_Branch_Name
+            (
+                type = list
+                displayname = "Branch Name"
+                values  = Branches_Codes.ID
+                displayformat = [Branch_English_Name]
+                allow new entries
+                [
+                    displayname = "Add New"
+                ]
+                sortorder = ascending
+                height = 13px
+                row = 1
+                column = 1
+                width = medium
+            )
+            Direction_Code
+            (
+                type = number
+                displayname = "Direction Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Direction_Arabic_Name
+            (
+                type = text
+                displayname = "Direction Arabic Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            Direction_English_Name
+            (
+                type = text
+                displayname = "Direction English Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            actions
+            {
+                on add
+                {
+                    submit ( type = submit  displayname = "Submit" )
+                    reset  ( type = reset   displayname = "Reset"  )
+                }
+                on edit
+                {
+                    update ( type = submit  displayname = "Update" )
+                    cancel ( type = cancel  displayname = "Cancel" )
+                }
+            }
+        }
+
+        /* ===========================================================
+         * 4) Item_Status_Carton  <-  SK16S
+         * =========================================================== */
+        form Item_Status_Carton
+        {
+            displayname = "Item Status Carton"
+            success message = "Item status saved."
+            Section
+            (
+                type = section
+                row = 1
+                column = 0
+                width = medium
+            )
+            SK16SCP
+            (
+                type = number
+                displayname = "Company Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            SK16SYR
+            (
+                type = number
+                displayname = "Year"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Item_Status_Code
+            (
+                type = number
+                displayname = "Item Status Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Item_Status_Arabic_Name
+            (
+                type = text
+                displayname = "Item Status Arabic Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            Item_Status_English_Name
+            (
+                type = text
+                displayname = "Item Status English Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            actions
+            {
+                on add
+                {
+                    submit ( type = submit  displayname = "Submit" )
+                    reset  ( type = reset   displayname = "Reset"  )
+                }
+                on edit
+                {
+                    update ( type = submit  displayname = "Update" )
+                    cancel ( type = cancel  displayname = "Cancel" )
+                }
+            }
+        }
+
+        /* ===========================================================
+         * 5) Items_Filters_Types  <-  PS30S    (no CP / YR)
+         *    Filter_Type_Code MUST be number (NOT autonumber) —
+         *    backend pushes the Oracle PS30S1 value.
+         * =========================================================== */
+        form Items_Filters_Types
+        {
+            displayname = "Items Filters Types"
+            success message = "Filter type saved."
+            Section
+            (
+                type = section
+                row = 1
+                column = 0
+                width = medium
+            )
+            Filter_Type_Code
+            (
+                type = number
+                displayname = "Filter Type Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Filter_Type_Arabic_Name
+            (
+                type = text
+                displayname = "Filter Type Arabic Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            Filter_Type_English_Name
+            (
+                type = text
+                displayname = "Filter Type English Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            actions
+            {
+                on add
+                {
+                    submit ( type = submit  displayname = "Submit" )
+                    reset  ( type = reset   displayname = "Reset"  )
+                }
+                on edit
+                {
+                    update ( type = submit  displayname = "Update" )
+                    cancel ( type = cancel  displayname = "Cancel" )
+                }
+            }
+        }
+
+        /* ===========================================================
+         * 6) Items_Filters_Codes  <-  PS31S    (Filter Type lookup)
+         *    Standalone Filter_Type_Code_T (number) MUST exist next
+         *    to the lookup Filter_Type_Name_T.
+         * =========================================================== */
+        form Items_Filters_Codes
+        {
+            displayname = "Items Filters Codes"
+            success message = "Filter saved."
+            Section
+            (
+                type = section
+                row = 1
+                column = 0
+                width = medium
+            )
+            Filter_Type_Code_T
+            (
+                type = number
+                displayname = "Filter Type Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Filter_Type_Name_T
+            (
+                type = list
+                displayname = "Filter Type Name"
+                values  = Items_Filters_Types.ID
+                displayformat = [Filter_Type_English_Name]
+                allow new entries
+                [
+                    displayname = "Add New"
+                ]
+                sortorder = ascending
+                height = 13px
+                row = 1
+                column = 1
+                width = medium
+            )
+            Filter_Code
+            (
+                type = number
+                displayname = "Filter Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Filter_Arabic_Name
+            (
+                type = text
+                displayname = "Filter Arabic Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            Filter_English_Name
+            (
+                type = text
+                displayname = "Filter English Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            actions
+            {
+                on add
+                {
+                    submit ( type = submit  displayname = "Submit" )
+                    reset  ( type = reset   displayname = "Reset"  )
+                }
+                on edit
+                {
+                    update ( type = submit  displayname = "Update" )
+                    cancel ( type = cancel  displayname = "Cancel" )
+                }
+            }
+        }
+
+        /* ===========================================================
+         * 7) Payment_Terms  <-  CL5S
+         * =========================================================== */
+        form Payment_Terms
+        {
+            displayname = "Payment Terms"
+            success message = "Payment term saved."
+            Section
+            (
+                type = section
+                row = 1
+                column = 0
+                width = medium
+            )
+            CL5SCP
+            (
+                type = number
+                displayname = "Company Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            CL5SYR
+            (
+                type = number
+                displayname = "Year"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Payment_Code
+            (
+                type = number
+                displayname = "Payment Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Payment_Arabic_Name
+            (
+                type = text
+                displayname = "Payment Arabic Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            Payment_English_Name
+            (
+                type = text
+                displayname = "Payment English Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            actions
+            {
+                on add
+                {
+                    submit ( type = submit  displayname = "Submit" )
+                    reset  ( type = reset   displayname = "Reset"  )
+                }
+                on edit
+                {
+                    update ( type = submit  displayname = "Update" )
+                    cancel ( type = cancel  displayname = "Cancel" )
+                }
+            }
+        }
+
+        /* ===========================================================
+         * 8) Recipients_Codes  <-  SK9S    (Branch lookup + self-ref)
+         *    Parent_Recipient_Name MUST be a self-ref Lookup, NOT text.
+         * =========================================================== */
+        form Recipients_Codes
+        {
+            displayname = "Recipients Codes"
+            success message = "Recipient saved."
+            Section
+            (
+                type = section
+                row = 1
+                column = 0
+                width = medium
+            )
+            SK9SCP
+            (
+                type = number
+                displayname = "Company Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            SK9SYR
+            (
+                type = number
+                displayname = "Year"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Rec_Branch_Code
+            (
+                type = number
+                displayname = "Branch Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Rec_Branch_Name
+            (
+                type = list
+                displayname = "Branch Name"
+                values  = Branches_Codes.ID
+                displayformat = [Branch_English_Name]
+                allow new entries
+                [
+                    displayname = "Add New"
+                ]
+                sortorder = ascending
+                height = 13px
+                row = 1
+                column = 1
+                width = medium
+            )
+            Recipient_Code
+            (
+                type = number
+                displayname = "Recipient Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Recipient_Arabic_Name
+            (
+                type = text
+                displayname = "Recipient Arabic Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            Recipient_English_Name
+            (
+                type = text
+                displayname = "Recipient English Name"
+                row = 1
+                column = 1
+                width = medium
+            )
+            Parent_Recipient_Code
+            (
+                type = number
+                displayname = "Parent Recipient Code"
+                maxchar = 19
+                row = 1
+                column = 1
+                width = medium
+            )
+            Parent_Recipient_Name
+            (
+                type = list
+                displayname = "Parent Recipient Name"
+                values  = Recipients_Codes.ID
+                displayformat = [Recipient_English_Name]
+                allow new entries
+                [
+                    displayname = "Add New"
+                ]
+                sortorder = ascending
+                height = 13px
+                row = 1
+                column = 1
+                width = medium
+            )
+            Notes
+            (
+                type = text
+                displayname = "Notes"
+                row = 1
+                column = 1
+                width = medium
+            )
+            actions
+            {
+                on add
+                {
+                    submit ( type = submit  displayname = "Submit" )
+                    reset  ( type = reset   displayname = "Reset"  )
+                }
+                on edit
+                {
+                    update ( type = submit  displayname = "Update" )
+                    cancel ( type = cancel  displayname = "Cancel" )
+                }
+            }
+            blueprint components
+            {
+                stages = {"Recipient Created","Recipient Active","Recipient Inactive"}
+            }
+        }
+    }
+
+    reports
+    {
+        list Branches_Codes_Report
+        {
+            displayName = "Branches Codes"
+            show all rows from Branches_Codes
+            (
+                GRBRCP              as "Company Code"
+                GRBRYR              as "Year"
+                Branch_Code         as "Branch Code"
+                Branch_Arabic_Name  as "Branch Arabic Name"
+                Branch_English_Name as "Branch English Name"
+            )
+        }
+        list Currencies_Codes_Report
+        {
+            displayName = "Currencies Codes"
+            show all rows from Currencies_Codes
+            (
+                GRCRCP                       as "Company Code"
+                GRCRYR                       as "Year"
+                Currency_Code                as "Currency Code"
+                Currency_Arabic_Name         as "Currency Arabic Name"
+                Currency_English_Name        as "Currency English Name"
+                Arabic_Integr_Description    as "Arabic Integer Description"
+                Arabic_Fraction_Description  as "Arabic Fraction Description"
+                English_Integr_Description   as "English Integer Description"
+                English_Fraction_Description as "English Fraction Description"
+                Currency_Rate                as "Currency Rate"
+            )
+        }
+        list Directions_Codes_Report
+        {
+            displayName = "Directions Codes"
+            show all rows from Directions_Codes
+            (
+                CL18SCP                as "Company Code"
+                CL18SYR                as "Year"
+                Dir_Branch_Code        as "Branch Code"
+                Dir_Branch_Name        as "Branch Name"
+                Direction_Code         as "Direction Code"
+                Direction_Arabic_Name  as "Direction Arabic Name"
+                Direction_English_Name as "Direction English Name"
+            )
+        }
+        list Item_Status_Carton_Report
+        {
+            displayName = "Item Status Carton"
+            show all rows from Item_Status_Carton
+            (
+                SK16SCP                  as "Company Code"
+                SK16SYR                  as "Year"
+                Item_Status_Code         as "Item Status Code"
+                Item_Status_Arabic_Name  as "Item Status Arabic Name"
+                Item_Status_English_Name as "Item Status English Name"
+            )
+        }
+        list Items_Filters_Types_Report
+        {
+            displayName = "Items Filters Types"
+            show all rows from Items_Filters_Types
+            (
+                Filter_Type_Code         as "Filter Type Code"
+                Filter_Type_Arabic_Name  as "Filter Type Arabic Name"
+                Filter_Type_English_Name as "Filter Type English Name"
+            )
+        }
+        list Items_Filters_Codes_Report
+        {
+            displayName = "Items Filters Codes"
+            show all rows from Items_Filters_Codes
+            (
+                Filter_Type_Code_T  as "Filter Type Code"
+                Filter_Type_Name_T  as "Filter Type Name"
+                Filter_Code         as "Filter Code"
+                Filter_Arabic_Name  as "Filter Arabic Name"
+                Filter_English_Name as "Filter English Name"
+            )
+        }
+        list Payment_Terms_Report
+        {
+            displayName = "Payment Terms"
+            show all rows from Payment_Terms
+            (
+                CL5SCP               as "Company Code"
+                CL5SYR               as "Year"
+                Payment_Code         as "Payment Code"
+                Payment_Arabic_Name  as "Payment Arabic Name"
+                Payment_English_Name as "Payment English Name"
+            )
+        }
+        list Recipients_Codes_Report
+        {
+            displayName = "Recipients Codes"
+            show all rows from Recipients_Codes
+            (
+                SK9SCP                 as "Company Code"
+                SK9SYR                 as "Year"
+                Rec_Branch_Code        as "Branch Code"
+                Rec_Branch_Name        as "Branch Name"
+                Recipient_Code         as "Recipient Code"
+                Recipient_Arabic_Name  as "Recipient Arabic Name"
+                Recipient_English_Name as "Recipient English Name"
+                Parent_Recipient_Code  as "Parent Recipient Code"
+                Parent_Recipient_Name  as "Parent Recipient Name"
+                Notes                  as "Notes"
+            )
+        }
+    }
+
+    pages
+    {
+        page DashBoard
+        {
+            displayname = "Dashboard"
+            Content="<zml><layout><row><column width='100%'><search elementName='Search' resultComponent='report' linkName='Directions_Codes_Report' target='new-window' criteriaString='Direction_Arabic_Name.contains(input.searchString)' appLinkName='thisapp' placeholder='Search Direction Arabic Name'><searchbar color='#000000' bgColor='#ffffff' fontSize='15px'/><searchbutton color='#ffffff' bgColor='theme' fontSize='15px'/></search></column></row><row><column width='25%'><panel elementName='AvgCurrencyRate'><pr><pc bgColor='#FFFFFF' padding='16px'><pr><pc><text value='Average Currency Rate' color='#909090' size='14px' type='Text'/></pc></pr><pr><pc><text value='thisapp.Currencies_Codes.Currency_Rate.avg' color='theme' size='28px' bold='true' type='Form Data' displayType='actual' decimalPlaces='4' thousandsSeperator='LOCALE' decimalSeperator='DOT'/></pc></pr></pc></pr></panel></column><column width='25%'><panel elementName='CountDirections'><pr><pc bgColor='#FFFFFF' padding='16px'><pr><pc><text value='Directions Codes' color='#909090' size='14px' type='Text'/></pc></pr><pr><pc><text value='thisapp.Directions_Codes.ID.count' color='theme' size='28px' bold='true' type='Form Data' displayType='actual' thousandsSeperator='LOCALE' decimalSeperator='DOT'/></pc></pr></pc></pr></panel></column><column width='25%'><panel elementName='CountRecipients'><pr><pc bgColor='#FFFFFF' padding='16px'><pr><pc><text value='Recipients Codes' color='#909090' size='14px' type='Text'/></pc></pr><pr><pc><text value='thisapp.Recipients_Codes.ID.count' color='theme' size='28px' bold='true' type='Form Data' displayType='actual' thousandsSeperator='LOCALE' decimalSeperator='DOT'/></pc></pr></pc></pr></panel></column><column width='25%'><panel elementName='CountFilters'><pr><pc bgColor='#FFFFFF' padding='16px'><pr><pc><text value='Items Filters Codes' color='#909090' size='14px' type='Text'/></pc></pr><pr><pc><text value='thisapp.Items_Filters_Codes.ID.count' color='theme' size='28px' bold='true' type='Form Data' displayType='actual' thousandsSeperator='LOCALE' decimalSeperator='DOT'/></pc></pr></pc></pr></panel></column></row><row><column width='100%'><chart elementName='RatesChart' title='Currency Rate by Currency' type='Bar' xtitle='Currency English Name' ytitle='Currency Rate' bgColor='rgb(255,255,255)' theme='theme' legendPos='none' heightType='auto' heightValue='320px' appLinkName='thisapp' formLinkName='Currencies_Codes' xfield='Currency_English_Name' yfields='value:Currency_Rate' groupBy='Currency_Code' DelugeCriteria='Currency_English_Name is not null &amp;&amp; Currency_English_Name != &quot;&quot;'/></column></row><row><column width='100%'><report elementName='DirReport' appLinkName='thisapp' linkName='Directions_Codes_Report' iszreport='false' zc_AddRec='true' zc_EditRec='true' zc_DelRec='true' zc_Search='true' heightType='auto' heightValue='600'/></column></row></layout></zml>"
+        }
+    }
+
+    workflow
+    {
+        blueprint
+        {
+            branch_lifecycle as "Branch Lifecycle"
+            {
+                type = Blueprint
+                form = Branches_Codes
+                start { start stage = "Branch Record Created" }
+                stages
+                {
+                    "Branch Record Created" { }
+                    "Branch Record Active"  { }
+                    "Branch Record Inactive" { }
+                }
+                transitions
+                {
+                    activate as "Activate Branch"
+                    {
+                        from = "Branch Record Created"
+                        to   = "Branch Record Active"
+                    }
+                    deactivate as "Deactivate Branch"
+                    {
+                        from = "Branch Record Active"
+                        to   = "Branch Record Inactive"
+                    }
+                    reactivate as "Reactivate Branch"
+                    {
+                        from = "Branch Record Inactive"
+                        to   = "Branch Record Active"
+                    }
+                }
+            }
+            recipient_lifecycle as "Recipient Lifecycle"
+            {
+                type = Blueprint
+                form = Recipients_Codes
+                start { start stage = "Recipient Created" }
+                stages
+                {
+                    "Recipient Created"  { }
+                    "Recipient Active"   { }
+                    "Recipient Inactive" { }
+                }
+                transitions
+                {
+                    activate as "Activate Recipient"
+                    {
+                        from = "Recipient Created"
+                        to   = "Recipient Active"
+                    }
+                    deactivate as "Deactivate Recipient"
+                    {
+                        from = "Recipient Active"
+                        to   = "Recipient Inactive"
+                    }
+                    reactivate as "Reactivate Recipient"
+                    {
+                        from = "Recipient Inactive"
+                        to   = "Recipient Active"
+                    }
+                }
+            }
+        }
+    }
+
+    share_settings
+    {
+        Users_Permissions Read
+        {
+            Description = "Read access to all forms and reports."
+            Permissions { Chat = true Predefined = true ApiAccess = true PIIAccess = true ePHIAccess = true }
+        }
+        Users_Permissions Write
+        {
+            Description = "Write access to all forms and reports."
+            Permissions { Chat = true Predefined = true ApiAccess = true PIIAccess = true ePHIAccess = true }
+        }
+        Users_Permissions Administrator
+        {
+            Description = "Full administrator access."
+            Permissions { Chat = true Predefined = true ApiAccess = true PIIAccess = true ePHIAccess = true }
+        }
+        Users_Permissions DataSyncAdministrator
+        {
+            Description = "Owns the Oracle->Zoho synchronization. Full CRUD on all 8 forms via API."
+            Permissions { Chat = false Predefined = false ApiAccess = true PIIAccess = true ePHIAccess = true }
+            ModulePermissions
+            {
+                Branches_Codes        { Create Viewall Modifyall Deleteall Import Export Tab  allFieldsVisible = true  ReportPermissions { Branches_Codes_Report        { View Edit Delete } } }
+                Currencies_Codes      { Create Viewall Modifyall Deleteall Import Export Tab  allFieldsVisible = true  ReportPermissions { Currencies_Codes_Report      { View Edit Delete } } }
+                Directions_Codes      { Create Viewall Modifyall Deleteall Import Export Tab  allFieldsVisible = true  ReportPermissions { Directions_Codes_Report      { View Edit Delete } } }
+                Item_Status_Carton    { Create Viewall Modifyall Deleteall Import Export Tab  allFieldsVisible = true  ReportPermissions { Item_Status_Carton_Report    { View Edit Delete } } }
+                Items_Filters_Types   { Create Viewall Modifyall Deleteall Import Export Tab  allFieldsVisible = true  ReportPermissions { Items_Filters_Types_Report   { View Edit Delete } } }
+                Items_Filters_Codes   { Create Viewall Modifyall Deleteall Import Export Tab  allFieldsVisible = true  ReportPermissions { Items_Filters_Codes_Report   { View Edit Delete } } }
+                Payment_Terms         { Create Viewall Modifyall Deleteall Import Export Tab  allFieldsVisible = true  ReportPermissions { Payment_Terms_Report         { View Edit Delete } } }
+                Recipients_Codes      { Create Viewall Modifyall Deleteall Import Export Tab  allFieldsVisible = true  ReportPermissions { Recipients_Codes_Report      { View Edit Delete } } }
+            }
+        }
+    }
+
+    menu
+    {
+        Space as "Carton"
+        {
+            displayname = "Carton"
+            icon = "objects-spaceship"
+            Section_Dashboard as "Dashboard"
+            {
+                icon = "ui-1-dashboard-half"
+                page DashBoard { icon = "ui-1-dashboard-half" }
+            }
+            Section_Branches as "Branches"
+            {
+                icon = "design-code"
+                form   Branches_Codes        { icon = "ui-1-bold-add" }
+                report Branches_Codes_Report { icon = "tech-2-l-check" }
+            }
+            Section_Currencies as "Currencies"
+            {
+                icon = "shopping-bitcoin"
+                form   Currencies_Codes        { icon = "ui-1-bold-add" }
+                report Currencies_Codes_Report { icon = "shopping-bitcoin" }
+            }
+            Section_Directions as "Directions"
+            {
+                icon = "tech-navigation"
+                form   Directions_Codes        { icon = "ui-1-bold-add" }
+                report Directions_Codes_Report { icon = "tech-2-l-check" }
+            }
+            Section_ItemStatus as "Item Status"
+            {
+                icon = "shopping-cart-simple-remove"
+                form   Item_Status_Carton        { icon = "ui-1-bold-add" }
+                report Item_Status_Carton_Report { icon = "shopping-cart-simple-in" }
+            }
+            Section_FilterTypes as "Filter Types"
+            {
+                icon = "shopping-cart-simple"
+                form   Items_Filters_Types        { icon = "ui-1-bold-add" }
+                report Items_Filters_Types_Report { icon = "shopping-cart-simple" }
+            }
+            Section_FilterCodes as "Filter Codes"
+            {
+                icon = "design-code"
+                form   Items_Filters_Codes        { icon = "ui-1-bold-add" }
+                report Items_Filters_Codes_Report { icon = "tech-2-l-check" }
+            }
+            Section_PaymentTerms as "Payment Terms"
+            {
+                icon = "shopping-receipt"
+                form   Payment_Terms        { icon = "ui-1-bold-add" }
+                report Payment_Terms_Report { icon = "shopping-cash-register" }
+            }
+            Section_Recipients as "Recipients"
+            {
+                icon = "design-code"
+                form   Recipients_Codes        { icon = "ui-1-bold-add" }
+                report Recipients_Codes_Report { icon = "tech-2-l-check" }
+            }
+            ZC_App_Preferences as "App Preferences"
+            {
+                icon = "design-app"
+                localization { displayname = "Language Selection" icon = "education-language" }
+                connection   { displayname = "Integrations"        icon = "tech-2-connection"  }
+            }
+        }
+        preference
+        {
+            icon style = "solid"
+            show = { space, section, component }
+        }
+    }
+
+    customize
+    {
+        desktop
+        {
+            forms
+            {
+                form Branches_Codes      { label placement = auto }
+                form Currencies_Codes    { label placement = auto }
+                form Directions_Codes    { label placement = auto }
+                form Item_Status_Carton  { label placement = auto }
+                form Items_Filters_Codes { label placement = auto }
+                form Items_Filters_Types { label placement = auto }
+                form Payment_Terms       { label placement = auto }
+                form Recipients_Codes    { label placement = auto }
+            }
+            customize
+            {
+                layout = slidingpane
+                font   = "default"
+                style  = "1"
+                color options { color = darkgrey }
+                logo { preference = "none" }
+            }
+        }
+        tablet
+        {
+            forms
+            {
+                form Branches_Codes      { label placement = auto }
+                form Currencies_Codes    { label placement = auto }
+                form Directions_Codes    { label placement = auto }
+                form Item_Status_Carton  { label placement = auto }
+                form Items_Filters_Codes { label placement = auto }
+                form Items_Filters_Types { label placement = auto }
+                form Payment_Terms       { label placement = auto }
+                form Recipients_Codes    { label placement = auto }
+            }
+            customize
+            {
+                layout = slidingpane
+                font   = "default"
+                style  = "1"
+                color options { color = darkgrey }
+                logo { preference = "none" }
+            }
+        }
+    }
+
+    translation
+    {
+        {"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+    }
+}
