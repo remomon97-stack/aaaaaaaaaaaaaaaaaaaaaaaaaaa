@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Oracle → Zoho · Unified Sync</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#080c12; --bg2:#0e1420; --bg3:#141b28; --border:#1e2d45;
+    --text:#c8d4e8; --dim:#5d7393; --hi:#e8f0fa;
+    --amber:#f4a21a; --green:#26d470; --red:#f44c4c; --blue:#3d8ef0;
+    --mono:'Martian Mono',ui-monospace,monospace; --ui:'Syne',system-ui,sans-serif;
+  }
+  html,body { height:100%; background:var(--bg); color:var(--text); font-family:var(--ui); font-size:14px; }
+  #app { display:grid; grid-template-rows:52px auto 1fr; min-height:100vh; }
+  #topbar {
+    display:flex; align-items:center; gap:16px; padding:0 22px;
+    background:var(--bg2); border-bottom:1px solid var(--border);
+  }
+  .logo { font-weight:800; font-size:13px; letter-spacing:.25em; color:var(--amber); text-transform:uppercase; }
+  .sep { flex:1; }
+  #ws { display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; color:var(--dim); }
+  .dot { width:7px; height:7px; border-radius:50%; background:var(--red); transition:background .3s; }
+  .dot.on { background:var(--green); box-shadow:0 0 6px var(--green); }
+  button {
+    font-family:var(--ui); background:var(--bg3); color:var(--text);
+    border:1px solid var(--border); padding:6px 12px; border-radius:4px;
+    cursor:pointer; font-size:12px; letter-spacing:.05em;
+  }
+  button:hover { background:#1b2538; color:var(--hi); }
+  button.primary { border-color:var(--amber); color:var(--amber); }
+  button.primary:hover { background:rgba(244,162,26,.1); }
+  button.danger { border-color:var(--red); color:var(--red); }
+  select {
+    font-family:var(--mono); background:var(--bg3); color:var(--text);
+    border:1px solid var(--border); padding:5px 8px; border-radius:3px;
+    font-size:11px;
+  }
+
+  #global { display:flex; gap:8px; padding:12px 22px; background:var(--bg2); border-bottom:1px solid var(--border); align-items:center; }
+  #global .label { font-size:11px; letter-spacing:.18em; color:var(--dim); text-transform:uppercase; }
+
+  #grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px;
+    padding:14px 22px; align-content:start;
+  }
+  .card {
+    background:var(--bg2); border:1px solid var(--border); border-radius:6px;
+    padding:14px; display:flex; flex-direction:column; gap:10px; min-height:200px;
+  }
+  .card h3 { font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--hi); }
+  .card .form { font-family:var(--mono); font-size:10px; color:var(--dim); }
+  .card .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .card .meta { font-family:var(--mono); font-size:10px; color:var(--dim); }
+  .card .stat-on  { color:var(--green); }
+  .card .stat-off { color:var(--dim); }
+  .card .stat-stop{ color:var(--red); }
+  .card .progress { font-family:var(--mono); font-size:11px; color:var(--blue); }
+  .card .pipeline { font-family:var(--mono); font-size:10px; color:var(--text); display:flex; gap:10px; flex-wrap:wrap; }
+  .pipeline .pn { color:var(--amber); }
+  .pipeline .pi { color:var(--blue); }
+  .pipeline .pd { color:var(--green); }
+  .pipeline .px { color:var(--red); }
+  .pipeline .pa { color:var(--dim); }
+
+  #logs {
+    background:var(--bg); border-top:1px solid var(--border);
+    padding:8px 14px; font-family:var(--mono); font-size:11px;
+    height:240px; overflow-y:auto; line-height:1.6;
+  }
+  .log-line { white-space:pre-wrap; word-break:break-all; color:var(--text); }
+  .log-line .ts { color:var(--dim); margin-right:8px; }
+  .log-line .src { color:var(--amber); margin-right:8px; }
+  .log-line.ev { color:var(--green); }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div id="topbar">
+    <div class="logo">Oracle → Zoho · Unified Sync</div>
+    <div class="sep"></div>
+    <div id="ws"><span class="dot" id="dot"></span><span id="wsTxt">connecting…</span></div>
+    <button class="primary" onclick="reauth()">Re-Authenticate</button>
+  </div>
+
+  <div id="global">
+    <span class="label">Global mode:</span>
+    <button onclick="setAll('realtime')">All Realtime</button>
+    <button onclick="setAll('backfill')">All Backfill</button>
+    <button onclick="setAll('both')">All Both</button>
+    <button class="danger" onclick="setAll('off')">Stop All</button>
+    <div class="sep" style="flex:1"></div>
+    <span class="label" id="bf-summary"></span>
+  </div>
+
+  <div id="grid"></div>
+
+  <div id="logs"></div>
+</div>
+
+<script>
+const TABLES = ["GRBR","GRCR","CL18S","SK16S","PS30S","PS31S","CL5S","SK9S"];
+const ZOHO_FORM = {
+  GRBR:"Branches_Codes", GRCR:"Currencies_Codes", CL18S:"Directions_Codes",
+  SK16S:"Item_Status_Carton", PS30S:"Items_Filters_Types",
+  PS31S:"Items_Filters_Codes", CL5S:"Payment_Terms", SK9S:"Recipients_Codes"
+};
+
+const grid = document.getElementById('grid');
+const logs = document.getElementById('logs');
+const dot  = document.getElementById('dot');
+const wsTxt = document.getElementById('wsTxt');
+
+function buildCards() {
+  for (const t of TABLES) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = 'c-' + t;
+    card.innerHTML = `
+      <div>
+        <h3>${t}</h3>
+        <div class="form">→ ${ZOHO_FORM[t]}</div>
+      </div>
+      <div class="row">
+        <select id="m-${t}" onchange="setMode('${t}', this.value)">
+          <option value="off">Off</option>
+          <option value="realtime">Realtime</option>
+          <option value="backfill">Backfill</option>
+          <option value="both">Both</option>
+        </select>
+        <span id="s-${t}" class="meta stat-off">stopped</span>
+      </div>
+      <div class="meta" id="meta-${t}">PID — · events 0</div>
+      <div class="pipeline" id="pl-${t}"></div>
+      <div class="progress" id="bf-${t}"></div>
+      <div class="row">
+        <button onclick="clearLogs('${t}')">Clear</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  }
+}
+
+async function setMode(table, mode) {
+  await fetch(`/api/table/${table}/mode`, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({mode})
+  });
+}
+async function setAll(mode) {
+  await fetch('/api/global/mode', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({mode})
+  });
+  for (const t of TABLES) document.getElementById('m-'+t).value = mode;
+}
+async function clearLogs(table) {
+  await fetch(`/api/table/${table}/clear`, {method:'POST'});
+}
+async function reauth() {
+  const r = await fetch('/api/auth', {method:'POST'});
+  const j = await r.json();
+  appendLog('--', 'AUTH ' + (j.ok ? 'ok ('+(j.token_preview||'')+')' : 'FAILED: '+(j.message||'')), j.ok);
+}
+
+function appendLog(table, line, isEvent) {
+  const el = document.createElement('div');
+  el.className = 'log-line' + (isEvent ? ' ev' : '');
+  const ts = new Date().toLocaleTimeString();
+  el.innerHTML = `<span class="ts">${ts}</span><span class="src">${table}</span>${line.replace(/[<>&]/g, c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}`;
+  logs.appendChild(el);
+  while (logs.children.length > 800) logs.removeChild(logs.firstChild);
+  logs.scrollTop = logs.scrollHeight;
+}
+
+function applyStatus(payload) {
+  const tables = payload.tables || {};
+  const bf     = payload.backfill || {};
+  const pipe   = payload.pipeline || {};
+  let bfDone=0;
+  for (const t of TABLES) {
+    const s = tables[t]; if (!s) continue;
+    const stat = document.getElementById('s-'+t);
+    const meta = document.getElementById('meta-'+t);
+    const sel  = document.getElementById('m-'+t);
+    if (sel.value !== s.mode) sel.value = s.mode;
+    if (s.status === 'running') { stat.className = 'meta stat-on';  stat.textContent = s.mode + ' · running'; }
+    else if (s.status === 'stopping') { stat.className='meta stat-stop'; stat.textContent='stopping…'; }
+    else { stat.className = 'meta stat-off'; stat.textContent = 'stopped'; }
+    meta.textContent = `PID ${s.pid || '—'} · events ${s.event_count}` +
+      (s.last_event_at ? ` · last ${new Date(s.last_event_at).toLocaleTimeString()}` : '');
+
+    const plEl = document.getElementById('pl-'+t);
+    const p = pipe[t];
+    if (p) {
+      const age = p.oldest_age_seconds == null ? '—' : (p.oldest_age_seconds | 0) + 's';
+      plEl.innerHTML =
+        `<span class="pn">NEW ${p.NEW||0}</span>` +
+        `<span class="pi">INFLIGHT ${p.INFLIGHT||0}</span>` +
+        `<span class="pd">DONE ${p.DONE||0}</span>` +
+        `<span class="px">DEAD ${p.DEAD||0}</span>` +
+        `<span class="pa">lag ${age}</span>`;
+    } else { plEl.textContent = ''; }
+
+    const bfEl = document.getElementById('bf-'+t);
+    const b = bf[t];
+    if (b) {
+      bfEl.textContent = `backfill: ${b.rows_done} rows` + (b.finished_at ? ' (done)' : '');
+      bfDone += b.rows_done;
+    } else { bfEl.textContent = ''; }
+  }
+  document.getElementById('bf-summary').textContent =
+    `backfill: ${bfDone} rows pushed`;
+}
+
+function connectWS() {
+  const wsUrl = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.hostname + ':8765';
+  const ws = new WebSocket(wsUrl);
+  ws.onopen    = () => { dot.classList.add('on');  wsTxt.textContent = 'connected'; };
+  ws.onclose   = () => { dot.classList.remove('on'); wsTxt.textContent = 'disconnected'; setTimeout(connectWS, 2000); };
+  ws.onerror   = () => { /* close handler will reconnect */ };
+  ws.onmessage = (e) => {
+    let msg; try { msg = JSON.parse(e.data); } catch { return; }
+    if (msg.type === 'status') applyStatus(msg.data);
+    else if (msg.type === 'log') appendLog(msg.table, msg.line, msg.is_event);
+    else if (msg.type === 'auth') appendLog('--', 'AUTH ' + (msg.ok ? 'ok' : ('FAILED: '+msg.error)), msg.ok);
+  };
+}
+
+async function pollStatus() {
+  try {
+    const r = await fetch('/api/status');
+    const j = await r.json();
+    applyStatus(j);
+  } catch {}
+}
+
+buildCards();
+connectWS();
+pollStatus();
+setInterval(pollStatus, 5000);
+</script>
+</body>
+</html>

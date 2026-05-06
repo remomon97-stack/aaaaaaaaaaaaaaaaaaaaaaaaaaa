@@ -1,0 +1,2872 @@
+/*
+ * Author       : alpha1.abdullah771
+ * Generated on : 06-May-2026 15:20:47
+ * Version      : 1.0
+ */
+ application "Oracle to Zoho Creator Integration"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "America/Los_Angeles"
+ 	time format = "24-hr"
+
+ 	forms
+	{
+		form branches_codes
+		{
+			displayname = "Branches Codes"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			branch_code
+			(
+				type = number
+				displayname = "Branch Code"
+				maxchar = 19
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			branch_arabic_name
+			(
+    			type = text
+				displayname = "Branch Arabic Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			branch_english_name
+			(
+    			type = text
+				displayname = "Branch English Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			branch_name
+			(
+    			type = text
+				displayname = "Branch Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+			blueprint components
+			{
+				stages = {"Branch Record Created","Currency Configuration Pending","Branch Record Invalid","Currency Configured Successfully","Currency Configuration Rejected","Configuration Verified","Configuration Rejected","Branch Currency Active","Currency Updated","Currency Deactivated","Currency Configuration Verified","Update Rejected","Branch Record Inactive","Currency Re-activated"}
+			}
+		}
+		form currencies_codes
+		{
+			displayname = "Currencies Codes"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			currency_code
+			(
+				type = number
+				displayname = "Currency Code"
+				maxchar = 19
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			currency_arabic_name
+			(
+    			type = text
+				displayname = "Currency Arabic Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			currency_english_name
+			(
+    			type = text
+				displayname = "Currency English Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			arabic_integer_description
+			(
+    			type = text
+				displayname = "Arabic Integer Description"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			arabic_fraction_description
+			(
+    			type = text
+				displayname = "Arabic Fraction Description"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			english_integer_description
+			(
+    			type = text
+				displayname = "English Integer Description"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			english_fraction_description
+			(
+    			type = text
+				displayname = "English Fraction Description"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			currency_rate
+			(
+				type = decimal
+				displayname = "Currency Rate"
+				maxchar = 16
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form directions_codes
+		{
+			displayname = "Directions Codes"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			branch_code
+			(
+				type = number
+				displayname = "Branch Code"
+				maxchar = 19
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			branch_name
+			(
+				type = list	
+				displayname = "Branch Name"
+				values  = branches_codes.ID
+    			displayformat = [branch_code]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+				height = 13px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			direction_code
+			(
+				type = number
+				displayname = "Direction Code"
+				maxchar = 19
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			direction_arabic_name
+			(
+    			type = text
+				displayname = "Direction Arabic Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			direction_english_name
+			(
+    			type = text
+				displayname = "Direction English Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form item_status_carton
+		{
+			displayname = "Item Status Carton"
+			success message = "Item Status Carton Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			item_status_code
+			(
+				type = number
+				displayname = "Item Status Code"
+				maxchar = 19
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			item_status_arabic_name
+			(
+    			type = text
+				displayname = "Item Status Arabic Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			item_status_english_name
+			(
+    			type = text
+				displayname = "Item Status English Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form items_filters_codes
+		{
+			displayname = "Items Filters Codes"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			filter_code
+			(
+				type = number
+				displayname = "Filter Code"
+				maxchar = 19
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			filter_type_name_t
+			(
+				type = list	
+				displayname = "Filter Type Name T"
+				values  = items_filters_types.ID
+    			displayformat = [filter_type_code]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+				height = 13px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			filter_arabic_name
+			(
+    			type = text
+				displayname = "Filter Arabic Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			filter_english_name
+			(
+    			type = text
+				displayname = "Filter English Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			SubForm
+			(
+				type = grid
+				values  = items_filters_types.ID
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form items_filters_types
+		{
+			displayname = "Items Filters Types"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			filter_type_code
+			(
+    			type = autonumber
+				displayname = "Filter Type Code"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			filter_type_arabic_name
+			(
+    			type = text
+				displayname = "Filter Type Arabic Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			filter_type_english_name
+			(
+    			type = text
+				displayname = "Filter Type English Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form payment_terms
+		{
+			displayname = "Payment Terms"
+			success message = "Payment Term Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			payment_code
+			(
+				type = number
+				displayname = "Payment Code"
+				maxchar = 19
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			payment_arabic_name
+			(
+    			type = text
+				displayname = "Payment Arabic Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			payment_english_name
+			(
+    			type = text
+				displayname = "Payment English Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form recipients_codes
+		{
+			displayname = "Recipients Codes"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			branch_code
+			(
+				type = number
+				displayname = "Branch Code"
+				maxchar = 19
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			branch_name
+			(
+				type = list	
+				displayname = "Branch Name"
+				values  = branches_codes.ID
+    			displayformat = [branch_code]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+				height = 13px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			recipient_code
+			(
+				type = number
+				displayname = "Recipient Code"
+				maxchar = 19
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			recipient_arabic_name
+			(
+    			type = text
+				displayname = "Recipient Arabic Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			recipient_english_name
+			(
+    			type = text
+				displayname = "Recipient English Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			parent_recipient_code
+			(
+				type = number
+				displayname = "Parent Recipient Code"
+				maxchar = 19
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			parent_recipient_name
+			(
+    			type = text
+				displayname = "Parent Recipient Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			notes
+			(
+    			type = text
+				displayname = "Notes"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+			blueprint components
+			{
+				stages = {"Recipient Record Created","Recipient Hierarchy Validated","Recipient Record Rejected","Recipient Hierarchy Approved","Recipient Hierarchy Under Review","Recipient Hierarchy Rejected","Recipient Hierarchy Published","Recipient Hierarchy Active","Recipient Hierarchy Archived","Recipient Hierarchy Modified","Recipient Hierarchy Inactive"}
+			}
+		}
+	}
+	reports
+	{
+		list directions_codes_Report
+		{
+			displayName = "Directions Codes Report"
+			show all rows from directions_codes    
+			(
+				branch_code as "Branch Code"
+				branch_name as "Branch Name"
+				direction_code as "Direction Code"
+				direction_arabic_name as "Direction Arabic Name"
+				direction_english_name as "Direction English Name"
+			)
+		}
+		list recipients_codes_Report
+		{
+			displayName = "Recipients Codes Report"
+			show all rows from recipients_codes    
+			(
+				branch_code as "Branch Code"
+				branch_name as "Branch Name"
+				recipient_code as "Recipient Code"
+				recipient_arabic_name as "Recipient Arabic Name"
+				recipient_english_name as "Recipient English Name"
+				parent_recipient_code as "Parent Recipient Code"
+				parent_recipient_name as "Parent Recipient Name"
+				notes as "Notes"
+			)
+		}
+		list items_filters_codes_Report
+		{
+			displayName = "Items Filters Codes Report"
+			show all rows from items_filters_codes    
+			(
+				filter_type_name_t as "Filter Type Name T"
+				filter_code as "Filter Code"
+				filter_arabic_name as "Filter Arabic Name"
+				filter_english_name as "Filter English Name"
+			)
+		}
+		list branches_codes_Report
+		{
+			displayName = "Branches Codes Report"
+			show all rows from branches_codes    
+			(
+				branch_code as "Branch Code"
+				branch_arabic_name as "Branch Arabic Name"
+				branch_english_name as "Branch English Name"
+				branch_name as "Branch Name"
+			)
+		}
+		list items_filters_types_Report
+		{
+			displayName = "Items Filters Types Report"
+			show all rows from items_filters_types    
+			(
+				filter_type_code as "Filter Type Code"
+				filter_type_arabic_name as "Filter Type Arabic Name"
+				filter_type_english_name as "Filter Type English Name"
+			)
+		}
+		list currencies_codes_Report
+		{
+			displayName = "Currencies Codes Report"
+			show all rows from currencies_codes    
+			(
+				currency_code as "Currency Code"
+				currency_arabic_name as "Currency Arabic Name"
+				currency_english_name as "Currency English Name"
+				arabic_integer_description as "Arabic Integer Description"
+				arabic_fraction_description as "Arabic Fraction Description"
+				english_integer_description as "English Integer Description"
+				english_fraction_description as "English Fraction Description"
+				currency_rate as "Currency Rate"
+			)
+		}
+		list payment_terms_Report
+		{
+			displayName = "All Payment Terms"
+			show all rows from payment_terms    
+			(
+				payment_code as "Payment Code"
+				payment_arabic_name as "Payment Arabic Name"
+				payment_english_name as "Payment English Name"
+			)
+		}
+		list item_status_carton_Report
+		{
+			displayName = "All Item Status Carton"
+			show all rows from item_status_carton    
+			(
+				item_status_code as "Item Status Code"
+				item_status_arabic_name as "Item Status Arabic Name"
+				item_status_english_name as "Item Status English Name"
+			)
+		}
+	}
+	pages
+	{
+		page DashBoard
+		{
+			displayname = "Dashboard"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<search \n\telementName='Search'\n\tpaddingTop = '0px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '0px'\n\tpaddingBottom = '0px'\n\tbgtype = 'none'\n\tbgColor = 'transparent'\n\n\tshape = 'flat'\n\tresultComponent = 'report'\n\tlinkName = 'directions_codes_Report'\n\ttarget = 'new-window'\n\tcriteriaString = 'direction_arabic_name.contains(input.searchString)'\n\tfontFamily = 'default'\n\tappLinkName = 'thisapp'\n\tstyle = '4'\n\tplaceholder = 'Enter Direction Arabic Name'\n\n>\n<searchbar color=\"#000000\" bgColor=\"#ffffff\" fontSize=\"15px\"\n/><searchbutton color=\"#ffffff\" bgColor=\"theme\" \nfontSize=\"15px\"  /></search>\n</column>\n</row><row>\n\t<column\n   \t\t width='20%'\n   \t>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel 1'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '70%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '20px'\n\tpaddingLeft = '20px'\n\tpaddingRight = '10px'\n\tpaddingBottom = '10px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'top'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\tcolor = '#909090'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Average Currency Rates'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr><pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '0px'\n\tpaddingLeft = '20px'\n\tpaddingRight = '20px'\n\tpaddingBottom = '10px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'top'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\tcolor = 'theme'\n\tsize = '32px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = '#FFFFFF'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t  value = 'thisapp.currencies_codes.currency_rate.avg'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc><pc \n\t\tpaddingTop = '0px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '20px'\n\tpaddingBottom = '0px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '30%'\n\t\thAlign = 'right'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\n\tcolor = '#FFFFFF'\n\tbgColor = 'theme'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'business-percentage-39'\n\tsize = '22px'\n\tcornerRadius = '20px'\n\ticonType = 'outline'\n/>\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel 2'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '70%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '20px'\n\tpaddingLeft = '20px'\n\tpaddingRight = '10px'\n\tpaddingBottom = '10px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'top'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\tcolor = '#909090'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Count of Directions Codes'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr><pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '0px'\n\tpaddingLeft = '20px'\n\tpaddingRight = '20px'\n\tpaddingBottom = '10px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'top'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\tcolor = 'theme'\n\tsize = '32px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = '#FFFFFF'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t  value = 'thisapp.directions_codes.ID.count'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc><pc \n\t\tpaddingTop = '0px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '20px'\n\tpaddingBottom = '0px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '30%'\n\t\thAlign = 'right'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\n\tcolor = '#FFFFFF'\n\tbgColor = 'theme'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'tech-2-l-check'\n\tsize = '22px'\n\tcornerRadius = '20px'\n\ticonType = 'outline'\n/>\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel 3'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '70%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '20px'\n\tpaddingLeft = '20px'\n\tpaddingRight = '10px'\n\tpaddingBottom = '10px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'top'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\tcolor = '#909090'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Count of Recipients Codes'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr><pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '0px'\n\tpaddingLeft = '20px'\n\tpaddingRight = '20px'\n\tpaddingBottom = '10px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'top'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\tcolor = 'theme'\n\tsize = '32px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = '#FFFFFF'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t  value = 'thisapp.recipients_codes.ID.count'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc><pc \n\t\tpaddingTop = '0px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '20px'\n\tpaddingBottom = '0px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '30%'\n\t\thAlign = 'right'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\n\tcolor = '#FFFFFF'\n\tbgColor = 'theme'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'tech-2-l-check'\n\tsize = '22px'\n\tcornerRadius = '20px'\n\ticonType = 'outline'\n/>\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel 4'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '70%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '20px'\n\tpaddingLeft = '20px'\n\tpaddingRight = '10px'\n\tpaddingBottom = '10px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'top'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\tcolor = '#909090'\n\tsize = '14px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Count of Items Filters Codes'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr><pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '0px'\n\tpaddingLeft = '20px'\n\tpaddingRight = '20px'\n\tpaddingBottom = '10px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'top'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\tcolor = 'theme'\n\tsize = '32px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = '#FFFFFF'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t  value = 'thisapp.items_filters_codes.ID.count'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc><pc \n\t\tpaddingTop = '0px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '20px'\n\tpaddingBottom = '0px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '30%'\n\t\thAlign = 'right'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\n\tcolor = '#FFFFFF'\n\tbgColor = 'theme'\n\twidth = '40px'\n\theight = '40px'\n\ttype = 'icon'\n\tvalue = 'tech-2-l-check'\n\tsize = '22px'\n\tcornerRadius = '20px'\n\ticonType = 'outline'\n/>\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row>\n</column>\n</row>\n</column><column\n   \t\t width='80%'\n   \t>\n\t<chart \n\telementName='Chart 1'\n\n\t\n\ttitle = 'Currency Arabic Name by Currency Rate'\n\t\n\t\ttitleSize = '16px'\n\ttype = 'Bar'\n\txtitle = 'Currency Arabic Name'\n\tytitle = 'Currency Rate'\n\tbgColor = 'rgb(255, 255, 255)'\n\ttheme = 'theme'\n\tlegendPos = 'none'\n\theightType = 'auto'\n\theightValue = '300px'\n\tappLinkName = 'thisapp'\n\tformLinkName = 'currencies_codes'\n\txfield = 'currency_arabic_name'\n\tyfields = 'value:currency_rate'\n\tgroupBy = 'currency_code'\n\t\tDelugeCriteria = 'currency_arabic_name is not null &amp;&amp; currency_arabic_name != &quot;&quot;'\n/>\n\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<report \n\telementName='Report'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'directions_codes_Report'\n\t\n\t\tiszreport = 'false'\n\t\t\t\t\tzc_Footer = 'false'\n\t\t\t\t\tzc_AddRec = 'false'\n\t\t\t\t\tzc_EditRec = 'false'\n\t\t\t\t\tzc_Print = 'false'\n\t\t\t\t\tzc_Export = 'false'\n\t\t\t\t\tzc_DelRec = 'false'\n\t\t\t\t\tzc_DuplRec = 'false'\n\t\t\t\t\tzc_Search = 'false'\n\t\t\t\t\tzc_EditBulkRec = 'false'\n\t\t\t\t\tzc_BulkDelete = 'false'\n\t\t\t\t\tzc_BulkDuplicate = 'false'\n\theightType = 'auto'\n\theightValue = '700'\n\n/>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+	}
+
+
+
+
+		workflow
+		{
+
+
+
+
+		blueprint
+		{
+    			branch_currency_configuration as "Branch Currency Configuration"
+    			{
+        			type = Blueprint
+        			form = branches_codes
+        			start
+        			{
+            			start stage = "Branch Record Created"
+        			}
+        			stages
+        			{
+           			"Branch Record Created"
+           			{
+           			}
+           			"Currency Configuration Pending"
+           			{
+           			}
+           			"Branch Record Invalid"
+           			{
+           			}
+           			"Currency Configured Successfully"
+           			{
+           			}
+           			"Currency Configuration Rejected"
+           			{
+           			}
+           			"Configuration Verified"
+           			{
+           			}
+           			"Configuration Rejected"
+           			{
+           			}
+           			"Branch Currency Active"
+           			{
+           			}
+           			"Currency Updated"
+           			{
+           			}
+           			"Currency Deactivated"
+           			{
+           			}
+           			"Currency Configuration Verified"
+           			{
+           			}
+           			"Update Rejected"
+           			{
+           			}
+           			"Branch Record Inactive"
+           			{
+           			}
+           			"Currency Re-activated"
+           			{
+           			}
+        			}
+        			transitions
+        			{
+    				activate_currency as "Activate Currency Settings for Branch"
+    				{
+         				type = normal
+         				from stage = "Configuration Verified"
+         				to stage = "Branch Currency Active"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				deactivate_branch as "Deactivate Branch Record"
+    				{
+         				type = normal
+         				from stage = "Currency Deactivated"
+         				to stage = "Branch Record Inactive"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				deactivate_currency as "Deactivate Currency for Branch"
+    				{
+         				type = normal
+         				from stage = "Branch Currency Active"
+         				to stage = "Currency Deactivated"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				initiate_currency_config as "Initiate Currency Configuration"
+    				{
+         				type = normal
+         				from stage = "Branch Record Created"
+         				to stage = "Currency Configuration Pending"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				mark_invalid as "Mark Record as Invalid"
+    				{
+         				type = normal
+         				from stage = "Currency Configuration Rejected"
+         				to stage = "Branch Record Invalid"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reactivate_currency as "Reactivate Currency Settings"
+    				{
+         				type = normal
+         				from stage = "Currency Configuration Verified"
+         				to stage = "Branch Currency Active"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reactivate_deactivated as "Re-activate Currency Settings"
+    				{
+         				type = normal
+         				from stage = "Currency Deactivated"
+         				to stage = "Currency Re-activated"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				recreate_record as "Re-enter Valid Branch Data"
+    				{
+         				type = normal
+         				from stage = "Branch Record Invalid"
+         				to stage = "Branch Record Created"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reject_config as "Reject Configuration Due to Incomplete Data"
+    				{
+         				type = normal
+         				from stage = "Currency Configuration Pending"
+         				to stage = "Currency Configuration Rejected"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reject_update as "Reject Currency Update"
+    				{
+         				type = normal
+         				from stage = "Currency Updated"
+         				to stage = "Update Rejected"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reject_verified as "Reject Verified Configuration"
+    				{
+         				type = normal
+         				from stage = "Configuration Verified"
+         				to stage = "Configuration Rejected"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reject_verified_config as "Reject Verified Configuration"
+    				{
+         				type = normal
+         				from stage = "Currency Configuration Verified"
+         				to stage = "Configuration Rejected"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				resubmit_config as "Resubmit Configuration with Corrections"
+    				{
+         				type = normal
+         				from stage = "Currency Configuration Rejected"
+         				to stage = "Currency Configuration Pending"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				revert_config as "Revert Configuration Due to Discrepancy"
+    				{
+         				type = normal
+         				from stage = "Currency Configured Successfully"
+         				to stage = "Configuration Rejected"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				set_currency_settings as "Set Default Currency and Settings"
+    				{
+         				type = normal
+         				from stage = "Currency Configuration Pending"
+         				to stage = "Currency Configured Successfully"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				update_currency as "Update Currency Settings"
+    				{
+         				type = normal
+         				from stage = "Branch Currency Active"
+         				to stage = "Currency Updated"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				validate_branch_data as "Validate Branch Data"
+    				{
+         				type = normal
+         				from stage = "Branch Record Created"
+         				to stage = "Branch Record Invalid"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				verify_configuration as "Verify Currency Settings with Finance Team"
+    				{
+         				type = normal
+         				from stage = "Currency Configured Successfully"
+         				to stage = "Configuration Verified"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				verify_updated_config as "Verify Updated Currency Settings"
+    				{
+         				type = normal
+         				from stage = "Currency Updated"
+         				to stage = "Currency Configuration Verified"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+        			}
+    			}
+    			recipient_hierarchy_setup as "Recipient Hierarchy Setup"
+    			{
+        			type = Blueprint
+        			form = recipients_codes
+        			start
+        			{
+            			start stage = "Recipient Record Created"
+        			}
+        			stages
+        			{
+           			"Recipient Record Created"
+           			{
+           			}
+           			"Recipient Hierarchy Validated"
+           			{
+           			}
+           			"Recipient Record Rejected"
+           			{
+           			}
+           			"Recipient Hierarchy Approved"
+           			{
+           			}
+           			"Recipient Hierarchy Under Review"
+           			{
+           			}
+           			"Recipient Hierarchy Rejected"
+           			{
+           			}
+           			"Recipient Hierarchy Published"
+           			{
+           			}
+           			"Recipient Hierarchy Active"
+           			{
+           			}
+           			"Recipient Hierarchy Archived"
+           			{
+           			}
+           			"Recipient Hierarchy Modified"
+           			{
+           			}
+           			"Recipient Hierarchy Inactive"
+           			{
+           			}
+        			}
+        			transitions
+        			{
+    				activate_hierarchy as "Activate Hierarchy in Production"
+    				{
+         				type = normal
+         				from stage = "Recipient Hierarchy Published"
+         				to stage = "Recipient Hierarchy Active"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				approve_hierarchy as "Approve Hierarchy Setup"
+    				{
+         				type = normal
+         				from stage = "Recipient Hierarchy Validated"
+         				to stage = "Recipient Hierarchy Approved"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				archive_hierarchy as "Archive Hierarchy"
+    				{
+         				type = normal
+         				from stage = "Recipient Hierarchy Published"
+         				to stage = "Recipient Hierarchy Archived"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				archive_inactive as "Archive Inactive Hierarchy"
+    				{
+         				type = normal
+         				from stage = "Recipient Hierarchy Inactive"
+         				to stage = "Recipient Hierarchy Archived"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				deactivate_hierarchy as "Deactivate Hierarchy"
+    				{
+         				type = normal
+         				from stage = "Recipient Hierarchy Active"
+         				to stage = "Recipient Hierarchy Inactive"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				modify_hierarchy as "Update Recipient Hierarchy"
+    				{
+         				type = normal
+         				from stage = "Recipient Hierarchy Active"
+         				to stage = "Recipient Hierarchy Modified"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				publish_hierarchy as "Publish Hierarchy to System"
+    				{
+         				type = normal
+         				from stage = "Recipient Hierarchy Approved"
+         				to stage = "Recipient Hierarchy Published"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reactivate_hierarchy as "Reactivate Hierarchy"
+    				{
+         				type = normal
+         				from stage = "Recipient Hierarchy Inactive"
+         				to stage = "Recipient Hierarchy Active"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				recreate_record as "Re-enter Record with Corrections"
+    				{
+         				type = normal
+         				from stage = "Recipient Record Rejected"
+         				to stage = "Recipient Record Created"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reject_modified as "Reject Modified Hierarchy"
+    				{
+         				type = normal
+         				from stage = "Recipient Hierarchy Modified"
+         				to stage = "Recipient Hierarchy Rejected"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reject_record as "Reject Invalid Record"
+    				{
+         				type = normal
+         				from stage = "Recipient Record Created"
+         				to stage = "Recipient Record Rejected"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reject_review as "Reject Hierarchy During Review"
+    				{
+         				type = normal
+         				from stage = "Recipient Hierarchy Under Review"
+         				to stage = "Recipient Hierarchy Rejected"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				reject_validation as "Reject Due to Validation Failure"
+    				{
+         				type = normal
+         				from stage = "Recipient Hierarchy Validated"
+         				to stage = "Recipient Record Rejected"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				request_info as "Request Additional Information"
+    				{
+         				type = normal
+         				from stage = "Recipient Hierarchy Under Review"
+         				to stage = "Recipient Hierarchy Validated"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				request_review as "Request Review from Supervisor"
+    				{
+         				type = normal
+         				from stage = "Recipient Hierarchy Validated"
+         				to stage = "Recipient Hierarchy Under Review"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				revoke_approval as "Revoke Approval"
+    				{
+         				type = normal
+         				from stage = "Recipient Hierarchy Approved"
+         				to stage = "Recipient Hierarchy Rejected"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				validate_hierarchy as "Validate Hierarchy Structure"
+    				{
+         				type = normal
+         				from stage = "Recipient Record Created"
+         				to stage = "Recipient Hierarchy Validated"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+    				validate_modified as "Re-validate Modified Hierarchy"
+    				{
+         				type = normal
+         				from stage = "Recipient Hierarchy Modified"
+         				to stage = "Recipient Hierarchy Validated"
+         				before
+         				{
+         				}
+         				after
+         				{
+         				}
+  				}
+        			}
+    			}
+		}
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Master Data Manager"
+			{
+				name = "Master Data Manager"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Maintain and update core reference data including branches, currencies, and payment terms \n"
+				ModulePermissions
+				{
+					branches_codes
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							branches_codes_Report={"View","Edit","Delete"}
+						}
+					}
+					currencies_codes
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							currencies_codes_Report={"View","Edit","Delete"}
+						}
+					}
+					directions_codes
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							directions_codes_Report={"View","Edit","Delete"}
+						}
+					}
+					payment_terms
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							payment_terms_Report={"View","Edit","Delete"}
+						}
+					}
+					recipients_codes
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							recipients_codes_Report={"View","Edit","Delete"}
+						}
+					}
+				}
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Data Synchronization Administrator"
+			{
+				name = "Data Synchronization Administrator"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Oversee the automated, periodic sync between Oracle and Zoho Creator \n"
+				ModulePermissions
+				{
+					currencies_codes
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							currencies_codes_Report={"View","Edit","Delete"}
+						}
+					}
+					directions_codes
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							directions_codes_Report={"View","Edit","Delete"}
+						}
+					}
+					recipients_codes
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							recipients_codes_Report={"View","Edit","Delete"}
+						}
+					}
+					items_filters_codes
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							items_filters_codes_Report={"View","Edit","Delete"}
+						}
+					}
+					branches_codes
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							branches_codes_Report={"View","Edit","Delete"}
+						}
+					}
+					payment_terms
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							payment_terms_Report={"View","Edit","Delete"}
+						}
+					}
+					items_filters_types
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							items_filters_types_Report={"View","Edit","Delete"}
+						}
+					}
+				}
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Compliance and Audit Coordinator"
+			{
+				name = "Compliance and Audit Coordinator"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Verify that all synchronized data complies with organizational standards \n"
+				ModulePermissions
+				{
+					currencies_codes
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							currencies_codes_Report={"View"}
+						}
+					}
+					directions_codes
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							directions_codes_Report={"View"}
+						}
+					}
+					recipients_codes
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							recipients_codes_Report={"View"}
+						}
+					}
+					items_filters_codes
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							items_filters_codes_Report={"View"}
+						}
+					}
+					branches_codes
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							branches_codes_Report={"View"}
+						}
+					}
+					payment_terms
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							payment_terms_Report={"View"}
+						}
+					}
+					items_filters_types
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							items_filters_types_Report={"View"}
+						}
+					}
+				}
+			}
+			"System Configuration Analyst"
+			{
+				name = "System Configuration Analyst"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Design and implement data mapping rules for sync processes \n"
+				ModulePermissions
+				{
+					currencies_codes
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							currencies_codes_Report={"View","Edit","Delete"}
+						}
+					}
+					directions_codes
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							directions_codes_Report={"View","Edit","Delete"}
+						}
+					}
+					recipients_codes
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							recipients_codes_Report={"View","Edit","Delete"}
+						}
+					}
+					items_filters_codes
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							items_filters_codes_Report={"View","Edit","Delete"}
+						}
+					}
+					branches_codes
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							branches_codes_Report={"View","Edit","Delete"}
+						}
+					}
+					payment_terms
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							payment_terms_Report={"View","Edit","Delete"}
+						}
+					}
+					items_filters_types
+					{
+						enabled= Viewall,Modifyall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							items_filters_types_Report={"View","Edit","Delete"}
+						}
+					}
+				}
+			}
+			"Branch Operations Supervisor"
+			{
+				name = "Branch Operations Supervisor"
+				type = Customer_Portal
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Access synchronized branch and recipient data for operational planning \n"
+				ModulePermissions
+				{
+					branches_codes
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							branches_codes_Report={"View"}
+						}
+					}
+					currencies_codes
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							currencies_codes_Report={"View"}
+						}
+					}
+					directions_codes
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							directions_codes_Report={"View"}
+						}
+					}
+					payment_terms
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							payment_terms_Report={"View"}
+						}
+					}
+					recipients_codes
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							recipients_codes_Report={"View"}
+						}
+					}
+				}
+			}
+			"Finance Coordinator"
+			{
+				name = "Finance Coordinator"
+				type = Customer_Portal
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Utilize synchronized currency rates and payment terms for invoicing and reporting \n"
+				ModulePermissions
+				{
+					currencies_codes
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							currencies_codes_Report={"View","Edit"}
+						}
+					}
+					directions_codes
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							directions_codes_Report={"View","Edit"}
+						}
+					}
+					payment_terms
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							payment_terms_Report={"View","Edit"}
+						}
+					}
+					items_filters_types
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							items_filters_types_Report={"View","Edit"}
+						}
+					}
+				}
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form branches_codes
+			{
+				label placement = left
+			}
+			form currencies_codes
+			{
+				label placement = left
+			}
+			form directions_codes
+			{
+				label placement = left
+			}
+			form item_status_carton
+			{
+				label placement = left
+			}
+			form items_filters_codes
+			{
+				label placement = left
+			}
+			form items_filters_types
+			{
+				label placement = left
+			}
+			form payment_terms
+			{
+				label placement = left
+			}
+			form recipients_codes
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report directions_codes_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								branch_code as "Branch Code"
+								branch_name as "Branch Name"
+								direction_code as "Direction Code"
+								direction_arabic_name as "Direction Arabic Name"
+								direction_english_name as "Direction English Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								branch_code as "Branch Code"
+								branch_name as "Branch Name"
+								direction_code as "Direction Code"
+								direction_arabic_name as "Direction Arabic Name"
+								direction_english_name as "Direction English Name"
+							)
+						)
+						datablock2
+						(
+							layout type = -2
+		     				title = "Branch Name"
+		     				related field = branch_name
+							fields
+							(
+								branch_code as "Branch Code"
+								branch_arabic_name as "Branch Arabic Name"
+								branch_english_name as "Branch English Name"
+								branch_name as "Branch Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report recipients_codes_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								branch_code as "Branch Code"
+								branch_name as "Branch Name"
+								recipient_code as "Recipient Code"
+								recipient_arabic_name as "Recipient Arabic Name"
+								recipient_english_name as "Recipient English Name"
+								parent_recipient_code as "Parent Recipient Code"
+								parent_recipient_name as "Parent Recipient Name"
+								notes as "Notes"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								branch_code as "Branch Code"
+								branch_name as "Branch Name"
+								recipient_code as "Recipient Code"
+								recipient_arabic_name as "Recipient Arabic Name"
+								recipient_english_name as "Recipient English Name"
+								parent_recipient_code as "Parent Recipient Code"
+								parent_recipient_name as "Parent Recipient Name"
+								notes as "Notes"
+							)
+						)
+						datablock2
+						(
+							layout type = -2
+		     				title = "Branch Name"
+		     				related field = branch_name
+							fields
+							(
+								branch_code as "Branch Code"
+								branch_arabic_name as "Branch Arabic Name"
+								branch_english_name as "Branch English Name"
+								branch_name as "Branch Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report items_filters_codes_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								filter_code as "Filter Code"
+								filter_type_name_t as "Filter Type Name T"
+								filter_arabic_name as "Filter Arabic Name"
+								filter_english_name as "Filter English Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								filter_type_name_t as "Filter Type Name T"
+								filter_code as "Filter Code"
+								filter_arabic_name as "Filter Arabic Name"
+								filter_english_name as "Filter English Name"
+							)
+						)
+						datablock2
+						(
+							layout type = -2
+		     				title = "Filter Type Name T"
+		     				related field = filter_type_name_t
+							fields
+							(
+								filter_type_code as "Filter Type Code"
+								filter_type_arabic_name as "Filter Type Arabic Name"
+								filter_type_english_name as "Filter Type English Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report branches_codes_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								branch_code as "Branch Code"
+								branch_arabic_name as "Branch Arabic Name"
+								branch_english_name as "Branch English Name"
+								branch_name as "Branch Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								branch_code as "Branch Code"
+								branch_arabic_name as "Branch Arabic Name"
+								branch_english_name as "Branch English Name"
+								branch_name as "Branch Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report items_filters_types_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								filter_type_code as "Filter Type Code"
+								filter_type_arabic_name as "Filter Type Arabic Name"
+								filter_type_english_name as "Filter Type English Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								filter_type_code as "Filter Type Code"
+								filter_type_arabic_name as "Filter Type Arabic Name"
+								filter_type_english_name as "Filter Type English Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report currencies_codes_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								currency_code as "Currency Code"
+								currency_arabic_name as "Currency Arabic Name"
+								currency_english_name as "Currency English Name"
+								arabic_integer_description as "Arabic Integer Description"
+								arabic_fraction_description as "Arabic Fraction Description"
+								english_integer_description as "English Integer Description"
+								english_fraction_description as "English Fraction Description"
+								currency_rate as "Currency Rate"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								currency_code as "Currency Code"
+								currency_arabic_name as "Currency Arabic Name"
+								currency_english_name as "Currency English Name"
+								arabic_integer_description as "Arabic Integer Description"
+								arabic_fraction_description as "Arabic Fraction Description"
+								english_integer_description as "English Integer Description"
+								english_fraction_description as "English Fraction Description"
+								currency_rate as "Currency Rate"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report payment_terms_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								payment_code as "Payment Code"
+								payment_arabic_name as "Payment Arabic Name"
+								payment_english_name as "Payment English Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								payment_code as "Payment Code"
+								payment_arabic_name as "Payment Arabic Name"
+								payment_english_name as "Payment English Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+			report item_status_carton_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								item_status_code as "Item Status Code"
+								item_status_arabic_name as "Item Status Arabic Name"
+								item_status_english_name as "Item Status English Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    		 				Add 
+    		 				Import 
+    		 				Export 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							Print   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								item_status_code as "Item Status Code"
+								item_status_arabic_name as "Item Status Arabic Name"
+								item_status_english_name as "Item Status English Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    		 				Print 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Section_1
+				{
+					displayname = "Dashboard"
+					icon = "ui-1-dashboard-half"
+					page DashBoard
+					{
+						icon = "ui-1-dashboard-half"
+					}
+				}
+				section Section_2
+				{
+					displayname = "Directions Codes"
+					icon = "tech-navigation"
+					form  directions_codes
+					{
+						icon = "ui-1-bold-add"
+					}
+					report directions_codes_Report
+					{
+						icon = "tech-2-l-check"
+					}
+				}
+				section Section_3
+				{
+					displayname = "Recipients Codes"
+					icon = "design-code"
+					form  recipients_codes
+					{
+						icon = "ui-1-bold-add"
+					}
+					report recipients_codes_Report
+					{
+						icon = "tech-2-l-check"
+					}
+				}
+				section Section_4
+				{
+					displayname = "Items Filters Codes"
+					icon = "design-code"
+					form  items_filters_codes
+					{
+						icon = "ui-1-bold-add"
+					}
+					report items_filters_codes_Report
+					{
+						icon = "tech-2-l-check"
+					}
+				}
+				section Section_5
+				{
+					displayname = "Branches Codes"
+					icon = "design-code"
+					form  branches_codes
+					{
+						icon = "ui-1-bold-add"
+					}
+					report branches_codes_Report
+					{
+						icon = "design-paper-dev"
+					}
+				}
+				section Section_6
+				{
+					displayname = "Items Filters Types"
+					icon = "shopping-cart-simple"
+					form  items_filters_types
+					{
+						icon = "ui-1-bold-add"
+					}
+					report items_filters_types_Report
+					{
+						icon = "shopping-cart-simple"
+					}
+				}
+				section Section_7
+				{
+					displayname = "Currencies Codes"
+					icon = "shopping-bitcoin"
+					form  currencies_codes
+					{
+						icon = "ui-1-bold-add"
+					}
+					report currencies_codes_Report
+					{
+						icon = "shopping-bitcoin"
+					}
+				}
+				section Section_8
+				{
+					displayname = "Payment Terms"
+					icon = "shopping-receipt"
+					form  payment_terms
+					{
+						icon = "ui-1-bold-add"
+					}
+					report payment_terms_Report
+					{
+						icon = "shopping-cash-register"
+					}
+				}
+				section Section_9
+				{
+					displayname = "Item Status Carton"
+					icon = "shopping-cart-simple-remove"
+					form  item_status_carton
+					{
+						icon = "ui-1-bold-add"
+					}
+					report item_status_carton_Report
+					{
+						icon = "shopping-cart-simple-in"
+					}
+				}
+				section ZC_App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section ZC_Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = solid
+					show = {space,section,component}
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "poppins"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form branches_codes
+			{
+				label placement = auto
+			}
+			form currencies_codes
+			{
+				label placement = auto
+			}
+			form directions_codes
+			{
+				label placement = auto
+			}
+			form item_status_carton
+			{
+				label placement = auto
+			}
+			form items_filters_codes
+			{
+				label placement = auto
+			}
+			form items_filters_types
+			{
+				label placement = auto
+			}
+			form payment_terms
+			{
+				label placement = auto
+			}
+			form recipients_codes
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form branches_codes
+			{
+				label placement = auto
+			}
+			form currencies_codes
+			{
+				label placement = auto
+			}
+			form directions_codes
+			{
+				label placement = auto
+			}
+			form item_status_carton
+			{
+				label placement = auto
+			}
+			form items_filters_codes
+			{
+				label placement = auto
+			}
+			form items_filters_types
+			{
+				label placement = auto
+			}
+			form payment_terms
+			{
+				label placement = auto
+			}
+			form recipients_codes
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
